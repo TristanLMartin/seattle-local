@@ -1,0 +1,32 @@
+{
+  "group": "Local News",
+  "id_prefix": "seattle.",
+  "filler_desc": "Live local news.",
+  "category": "News",
+  "channels": [
+    {
+      "key": "komo",
+      "number": "4",
+      "name": "KOMO 4 News",
+      "logo": "https://komonews.com/resources/assets/komo/images/brand-icons/KOMO-160.png",
+      "source": {"type": "sinclair", "url": "https://komonews.com/watch", "stream": "KOMO"},
+      "guide": {"type": "sinclair"}
+    },
+    {
+      "key": "king",
+      "number": "5",
+      "name": "KING 5 News",
+      "logo": "https://www.king5.com/assets/favicons/KING.png",
+      "source": {"type": "page", "url": "https://www.king5.com/watch",
+                 "pattern": "data-elvs-stream-url=\"([^\"]+\\.m3u8[^\"]*)\""}
+    },
+    {
+      "key": "kiro",
+      "number": "7",
+      "name": "KIRO 7 News",
+      "source": {"type": "iptv-org", "tvg_id": "CBS.us@KIROTV"},
+      "guide": {"type": "xmltv", "url": "https://i.mjh.nz/Roku/all.xml.gz", "channel": "KIRO 7 Seattle"},
+      "remux": true
+    }
+  ]
+}

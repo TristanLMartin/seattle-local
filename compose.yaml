@@ -1,0 +1,42 @@
+name: seattle-local
+services:
+  seattle-local:
+    build: .
+    image: seattle-local:local
+    container_name: seattle-local
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      STATE_FILE: /data/state.json
+    volumes:
+      - state:/data
+      # Your own channel list (then set CHANNELS_FILE=/config/channels.json):
+      # - ./channels/my-city.json:/config/channels.json:ro
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8930}:8080"
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    # Only the state volume (/data) is writable; /tmp is scratch space in memory.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=16m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      - jellyfin
+
+volumes:
+  state:
+
+networks:
+  jellyfin:
+    name: ${JELLYFIN_NETWORK:-jellyfin_default}
+    external: true

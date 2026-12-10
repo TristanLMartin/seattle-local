@@ -1,0 +1,23 @@
+{
+  "group": "My City Local",
+  "id_prefix": "mycity.",
+  "filler_desc": "Live local news.",
+  "category": "News",
+  "channels": [
+    {
+      "key": "kxmp",
+      "number": "2",
+      "name": "KXMP Example News",
+      "logo": "https://station.example/logo.png",
+      "source": {"type": "page", "url": "https://station.example/watch",
+                 "pattern": "\"(https://[^\"]+\\.m3u8[^\"]*)\""}
+    },
+    {
+      "key": "kxmq",
+      "number": "3",
+      "name": "KXMQ Example News Now",
+      "source": {"type": "static", "url": "https://cdn.station.example/live/master.m3u8"},
+      "guide": {"type": "xmltv", "url": "https://guide.example/all.xml.gz", "channel": "KXMQ Example News Now"}
+    }
+  ]
+}
